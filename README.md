@@ -1,4 +1,4 @@
-# fiddlesticks
+# fiddlesticks (Comic Relief modification)
 
 This repo is just a more in-depth look at customizing a font since the font I showed in the video (fiddlesticks) was a little more complex than [the guide](https://pixelambacht.nl/2015/sans-bullshit-sans/) I discussed. For the most part things are the same, but there are a few extra things I had to do to make things work. However, you'll probably want to look through that guide before reading this.
 
@@ -67,14 +67,14 @@ I wanted to create a font where I typed a word like "fuck" and it was replaced w
 <TTGlyph name="shit.uc"/>
 ```
 
-4) Updated font name. This is a good practice and some licenses require it.
+4) Next thing to do is to update the font name. This is a good practice and some licenses require it.
 
 5) Update the GSUB table. What we do here is create 3 new lookup rules:
 * Collapse certain characters into a specific glyph.
 * Expand this specific glyph (one of our made-up ones) into a set of letters.
-* Ensure the browser processes the text.
+* Make sure replacement works while typing.
 
-Then we wire these rules into a Feature, and hook this Feature into the default writing system. I had some help from an LLM to get this working correctly, though for the most part it's pretty straight forward. If you want to create your own word substitutions you should be able to follow the same pattern, and this pattern should work for other fonts (though be sure to check the licenses).
+Then we wire these rules into a Feature, and hook this Feature into the writing systems used by this font. I had some help from an LLM to get this working correctly, though for the most part it's pretty straightforward. If you want to create your own word substitutions you should be able to follow the same pattern, and this pattern should work for other fonts (though be sure to check the licenses).
 
 ```
   <GSUB>
@@ -179,7 +179,7 @@ Then we wire these rules into a Feature, and hook this Feature into the default 
       </Lookup>
       <Lookup index="2">
         <LookupType value="4"/> <!-- 4 means ligature substitution -->
-        <LookupFlag value="0"/> <!-- 0 means look at every letter and make sure they're adjacent when doing the match -->
+        <LookupFlag value="0"/> <!-- 0 means look at every glyph and make sure they're adjacent when doing the match -->
         <!-- SubTableCount=1 -->
         <LigatureSubst index="0">
           <LigatureSet glyph="F">
@@ -291,4 +291,4 @@ Then we wire these rules into a Feature, and hook this Feature into the default 
 
 ## Licensing
 
-I modified the Comic Relief font by Jeff Davis. It's licensed under [SIL Open Font License, Version 1.1](https://openfontlicense.org). Any font created from it goes under the same license. It's in this repo only as an example. You can diff it with fiddlesticks to see the differences. There are only 219 different lines between the two (out of a 28k line file).
+I modified the [Comic Relief](https://github.com/loudifier/Comic-Relief) font. It's licensed under [SIL Open Font License, Version 1.1](https://openfontlicense.org) and I've included its license in this repo. Any font created from it goes under the same license. You can diff it with fiddlesticks to see the differences. There are only 200 or so different lines between the two (out of a 28k line file).

@@ -18974,11 +18974,9 @@
       <component glyphName="r" x="1042" y="0" flags="0x4"/>
     </TTGlyph>
 
-    <TTGlyph name="fuck.lc"/><!-- contains no outline data -->
-
-    <TTGlyph name="fuck.title"/><!-- contains no outline data -->
-
-    <TTGlyph name="fuck.uc"/><!-- contains no outline data -->
+    <TTGlyph name="fuck.lc"/>
+    <TTGlyph name="fuck.title"/>
+    <TTGlyph name="fuck.uc"/>
 
     <TTGlyph name="g" xMin="-35" yMin="-603" xMax="1019" yMax="1081">
       <contour>
@@ -24163,11 +24161,9 @@
       </instructions>
     </TTGlyph>
 
-    <TTGlyph name="shit.lc"/><!-- contains no outline data -->
-
-    <TTGlyph name="shit.title"/><!-- contains no outline data -->
-
-    <TTGlyph name="shit.uc"/><!-- contains no outline data -->
+    <TTGlyph name="shit.lc"/>
+    <TTGlyph name="shit.title"/>
+    <TTGlyph name="shit.uc"/>
 
     <TTGlyph name="sigma" xMin="82" yMin="-63" xMax="1119" yMax="1039">
       <contour>
